@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flavour & Fire — Recipes, Tips & Community</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet"/>
+    <style>
+        /* --- Color variables --- */
+        :root {
+            --clr-cream: #faf6f0;
+            --clr-dark:  #1a1210;
+            --clr-rust:  #c75b2a;
+            --clr-rust-lt:#e8856b;
+            --clr-gold:  #d4a853;
+            --radius:    12px;
+            --transition: .35s;
+        }
+
+        /* --- Reset / base --- */
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            background: var(--clr-cream);
+            color: var(--clr-dark);
+        }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; height: auto; display: block; }
+        section { padding: 80px 0; }
+
+        /* --- Navbar --- */
+        .navbar-custom {
+            background: rgba(250,246,240,.92);
+            backdrop-filter: blur(8px);
+            position: sticky; top: 0; z-index: 1030;
+            border-bottom: 1px solid rgba(199,91,42,.08);
+        }
+        .navbar-brand { display: flex; align-items: center; gap: 10px; font-family: 'Playfair Display', serif; font-weight: 900; }
+        .brand-logo { width: 36px; height: 36px; }
+        .nav-link { font-weight: 500; color: #2c2420; }
+        .nav-link:hover { color: var(--clr-rust); }
+
+        /* --- Hero --- */
+        .hero {
+            min-height: 76vh;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            color: #fff;
+            background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80') center/cover no-repeat;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(160deg, rgba(26,18,16,.72), rgba(26,18,16,.25));
+            z-index: 1;
+        }
+        .hero .container { position: relative; z-index: 2; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; }
+        .hero p { opacity: .9; }
+
+        /* --- Cards / Grid --- */
+        .recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+        .recipe-card { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,.06); }
+        .recipe-card__img-wrap { height: 200px; overflow: hidden; }
+        .recipe-card__img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s; }
+        .recipe-card:hover .recipe-card__img-wrap img { transform: scale(1.06); }
+
+        .featured-img-wrap { height: 420px; overflow: hidden; border-radius: var(--radius); }
+
+        /* --- Lists & tables --- */
+        .list-group-item { border-color: #efe8e0; }
+        .nutrition-table { width: 100%; border-collapse: collapse; }
+
+        /* --- Forms --- */
+        .form-card { background: var(--clr-cream); padding: 36px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.06); }
+        .input-icon-wrap { position: relative; }
+        .input-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #6b5b4e; }
+        .input-icon + .form-control { padding-left: 44px; }
+
+        /* --- CTA --- */
+        .cta-section { background: linear-gradient(135deg,#2c2420,#1a1210); color: #fff; text-align: center; padding: 80px 0; }
+        .cta-input-row { display: flex; max-width: 520px; margin: 18px auto; border-radius: 40px; overflow: hidden; }
+        .cta-input-row input { flex: 1; padding: 14px 20px; border: 0; }
+        .cta-input-row button { padding: 14px 22px; background: var(--clr-rust); border: 0; color: #fff; }
+
+        /* --- Footer --- */
+        .footer-main { background: #1a1210; color: #faf6f0; padding: 60px 0; }
+
+        /* --- Responsive tweaks --- */
+        @media (max-width: 768px) {
+            .featured-img-wrap { height: 280px; }
+            .recipe-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 480px) {
+            .recipe-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- marquee -->
+<div style="background:#1a1210;color:#faf6f0;padding:10px 0;text-align:center;font-weight:700;letter-spacing:.08em">Worldwide Cuisines ✦ Seasonal Picks ✦ Chef's Favorites</div>
+
+<!-- NAV -->
+<nav class="navbar navbar-expand-lg navbar-custom" id="mainNav">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <!-- <svg class="brand-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#c75b2a" d="M12 2s4 2 4 6c0 3-2 5-4 7-2-2-4-4-4-7 0-4 4-6 4-6z"/></svg> -->
+            <span>Flavour <em style="color:var(--clr-rust)">&</em> Fire</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"><i class="fa fa-bars"></i></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="recipes.html">Recipes</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#featured">Featured</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                <li class="nav-item ms-2"><a href="contact.html" class="btn btn-sm" style="background:var(--clr-rust);color:#fff;border-radius:24px;padding:.45rem 1rem">Submit</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <div class="hero__tag" style="background:rgba(199,91,42,.15);padding:.6rem 1rem;border-radius:30px;display:inline-block;margin-bottom:12px"> <i class="fas fa-fire"></i> Welcome</div>
+        <h1>Cook with <em style="color:#e8856b">Passion</em>, Eat with <em style="color:#d4a853">Joy</em></h1>
+        <p>Explore hand-crafted recipes, guides, and videos for home cooks.</p>
+        <div style="margin-top:18px"><a href="#recipes" class="btn" style="background:var(--clr-rust);color:#fff;padding:.6rem 1.2rem;border-radius:40px">Explore Recipes</a></div>
+    </div>
+</section>
+
+<!-- RECIPES -->
+<section id="recipes">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-lg-8">
+                <p style="color:var(--clr-rust);font-weight:700;letter-spacing:.12em;text-transform:uppercase">Our Specials</p>
+                <h2 style="font-family:'Playfair Display',serif;font-weight:900">Popular <em style="color:var(--clr-rust)}">Recipes</em></h2>
+            </div>
+        </div>
+        <div class="recipe-grid">
+            <a href="detail-daal.html" style="text-decoration: none; color: inherit;">
+                <div class="recipe-card">
+                    <div class="recipe-card__img-wrap"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=60" alt="Daal"></div>
+                    <div class="p-3">
+                        <h5 style="font-family:'Playfair Display',serif;margin-bottom:.25rem">Daal Tadka</h5>
+                        <p style="color:#6b5b4e;margin-bottom:.6rem">Lentils tempered with aromatic spices.</p>
+                        <span class="text-decoration-none" style="color:var(--clr-rust)">View Recipe <i class="fas fa-arrow-right ms-1"></i></span>
+                    </div>
+                </div>
+            </a>
+            <a href="detail-paneer.html" style="text-decoration: none; color: inherit;">
+                <div class="recipe-card">
+                    <div class="recipe-card__img-wrap"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=60" alt="Paneer"></div>
+                    <div class="p-3"><h5 style="font-family:'Playfair Display',serif">Paneer Tikka</h5><p style="color:#6b5b4e">Cottage cheese marinated and grilled.</p></div>
+                </div>
+            </a>
+            <a href="detail-butter-chicken.html" style="text-decoration: none; color: inherit;">
+                <div class="recipe-card">
+                    <div class="recipe-card__img-wrap"><img src="https://images.unsplash.com/photo-1603070706787-cf674592b8d0?w=800&q=60" alt="Butter Chicken"></div>
+                    <div class="p-3"><h5 style="font-family:'Playfair Display',serif">Butter Chicken</h5><p style="color:#6b5b4e">Creamy tomato butter sauce with chicken.</p></div>
+                </div>
+            </a>
+            <a href="detail-samosa.html" style="text-decoration: none; color: inherit;">
+                <div class="recipe-card">
+                    <div class="recipe-card__img-wrap"><img src="https://images.unsplash.com/photo-1585937421612-70a19fb6da25?w=800&q=60" alt="Samosa"></div>
+                    <div class="p-3"><h5 style="font-family:'Playfair Display',serif">Samosa</h5><p style="color:#6b5b4e">Crispy triangular pastry with spiced filling.</p></div>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED & VIDEO -->
+<section id="featured" style="background:#fff;padding:60px 0">
+    <div class="container">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+                <div class="featured-img-wrap"><img src="https://images.unsplash.com/photo-1476866929136-e0a4a97a9b99?w=1200&q=60" alt="Beef Wellington" class="img-fluid"/></div>
+            </div>
+            <div class="col-lg-6">
+                <h3 style="font-family:'Playfair Display',serif">Beef Wellington <em style="color:var(--clr-rust)">Classic</em></h3>
+                <p style="color:#6b5b4e">A show-stopping roast wrapped in golden puff pastry — for special occasions.</p>
+                <div class="mb-3">
+                    <a class="btn" style="background:var(--clr-rust);color:#fff;border-radius:40px;padding:.5rem 1rem" href="#">See Full Recipe</a>
+                </div>
+                <!-- responsive video embed -->
+                <div id="video" class="ratio ratio-16x9 mt-3">
+                    <iframe src="https://www.youtube.com/embed/0k1JdV7N4RI" title="Cooking video" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STEPS -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-4"><h4 style="font-family:'Playfair Display',serif">Simple Steps to Perfection</h4></div>
+        <div class="row g-3">
+            <div class="col-md-3"><div style="background:#fff;padding:18px;border-radius:8px">01<br><strong>Prep</strong></div></div>
+            <div class="col-md-3"><div style="background:#fff;padding:18px;border-radius:8px">02<br><strong>Sear</strong></div></div>
+            <div class="col-md-3"><div style="background:#fff;padding:18px;border-radius:8px">03<br><strong>Sauce</strong></div></div>
+            <div class="col-md-3"><div style="background:#fff;padding:18px;border-radius:8px">04<br><strong>Plate</strong></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- FORM: wrapped in <form> with JS validation -->
+<section class="form-section" id="contact">
+    <div class="container">
+        <div class="text-center mb-4"><h4 style="font-family:'Playfair Display',serif">Share Your Recipe</h4></div>
+        <form id="recipeForm" class="form-card" novalidate>
+            <div id="formAlert"></div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Recipe Name *</label>
+                    <div class="input-icon-wrap">
+                        <i class="fas fa-utensils input-icon"></i>
+                        <input id="recipeName" name="recipeName" type="text" class="form-control" required placeholder="e.g. Creamy Pasta">
+                        <div class="invalid-feedback">Please enter a recipe name.</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Your Name *</label>
+                    <div class="input-icon-wrap">
+                        <i class="fas fa-user input-icon"></i>
+                        <input id="authorName" name="authorName" type="text" class="form-control" required placeholder="John Doe">
+                        <div class="invalid-feedback">Please enter your name.</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Cuisine Type *</label>
+                    <select id="cuisine" name="cuisine" class="form-select" required>
+                        <option value="" selected>Select cuisine...</option>
+                        <option>Italian</option>
+                        <option>Indian</option>
+                        <option>Japanese</option>
+                        <option>Mexican</option>
+                        <option>Thai</option>
+                        <option>French</option>
+                        <option>American</option>
+                    </select>
+                    <div class="invalid-feedback">Choose a cuisine.</div>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Cook Time (minutes)</label>
+                    <input id="cookTime" name="cookTime" type="number" min="1" class="form-control" placeholder="30">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Upload a Photo</label>
+                    <input id="photo" name="photo" type="file" accept="image/*" class="form-control">
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Ingredients (one per line) *</label>
+                    <textarea id="ingredients" name="ingredients" class="form-control" required style="min-height:100px" placeholder="1 cup flour&#10;2 eggs"></textarea>
+                    <div class="invalid-feedback">Add at least one ingredient.</div>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Recipe Steps / Description *</label>
+                    <textarea id="description" name="description" class="form-control" required style="min-height:120px" placeholder="Describe the steps..."></textarea>
+                    <div class="invalid-feedback">Please provide recipe steps.</div>
+                </div>
+            </div>
+            <div class="mt-3"><button type="submit" class="btn btn-primary" style="background:var(--clr-rust);border:0">Submit Recipe <i class="fas fa-paper-plane ms-2"></i></button></div>
+        </form>
+    </div>
+</section>
+
+<!-- MAP -->
+<section id="location" style="padding:40px 0;background:#fff">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center mb-3"><h5 style="font-family:'Playfair Display',serif">Find Us</h5><p style="color:#6b5b4e">123 Spice Lane, Food City</p></div>
+        </div>
+        <div class="ratio ratio-16x9">
+            <iframe src="https://maps.google.com/maps?q=123%20Spice%20Lane%20Food%20City&t=&z=13&ie=UTF8&iwloc=&output=embed" style="border:0;" allowfullscreen loading="lazy"></iframe>
+        </div>
+    </div>
+</section>
+
+<!-- CTA / newsletter -->
+<section class="cta-section">
+    <div class="container text-center">
+        <h3 style="font-family:'Playfair Display',serif">Never Miss A Tasty Recipe</h3>
+        <p style="opacity:.85">Subscribe for weekly recipes and tips.</p>
+        <form id="subscribeForm" class="cta-input-row mt-3" style="justify-content:center">
+            <input id="subscribeEmail" type="email" class="form-control" placeholder="Enter your email" required>
+            <button type="submit">Subscribe <i class="fas fa-arrow-right ms-1"></i></button>
+        </form>
+        <div id="subscribeMsg" style="color:rgba(255,255,255,.7);margin-top:10px;font-size:.9rem"></div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-main">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <h4 style="font-family:'Playfair Display',serif">Flavour <em style="color:var(--clr-rust)">&</em> Fire</h4>
+                <p style="color:rgba(250,246,240,.8)">A community of home cooks sharing recipes and stories.</p>
+            </div>
+            <div class="col-md-3">
+                <h6>Quick Links</h6>
+                <ul style="list-style:none;padding:0;margin:0;color:rgba(250,246,240,.8)">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#recipes">Recipes</a></li>
+                    <li><a href="#featured">Featured</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h6>Contact</h6>
+                <p style="color:rgba(250,246,240,.8)"><i class="fas fa-envelope me-1"></i> hello@flavourandfire.com</p>
+            </div>
+        </div>
+        <div style="border-top:1px solid rgba(250,246,240,.06);margin-top:20px;padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;color:rgba(250,246,240,.7)">
+            <span>© 2026 Flavour & Fire</span>
+            <span><a href="#" style="color:rgba(250,246,240,.7)">Privacy</a> · <a href="#" style="color:rgba(250,246,240,.7)">Terms</a></span>
+        </div>
+    </div>
+</footer>
+
+<!-- BOOTSTRAP JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+    // small reveal observer
+    const revealObserver = new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('visible')})},{threshold:.12});
+    document.querySelectorAll('.recipe-card, .featured-img-wrap, .recipe-grid, .form-card').forEach(el=>revealObserver.observe(el));
+
+    // sticky nav shadow
+    window.addEventListener('scroll',()=>{document.getElementById('mainNav').classList.toggle('shadow',window.scrollY>20)});
+
+    // Recipe form validation
+    const form = document.getElementById('recipeForm');
+    form.addEventListener('submit', function(e){
+        e.preventDefault();
+        let valid = true;
+        ['recipeName','authorName','cuisine','ingredients','description'].forEach(id=>{
+            const el = document.getElementById(id);
+            if(!el) return;
+            if((el.tagName==='SELECT' && !el.value) || (el.value||'').trim()===''){
+                el.classList.add('is-invalid'); valid=false;
+            } else { el.classList.remove('is-invalid'); }
+        });
+        const alertBox = document.getElementById('formAlert');
+        alertBox.innerHTML='';
+        if(!valid){
+            alertBox.innerHTML='<div class="alert alert-danger">Please correct the highlighted fields.</div>';
+            window.scrollTo({top:document.getElementById('contact').offsetTop-80,behavior:'smooth'});
+            return;
+        }
+        // static site — show success message
+        alertBox.innerHTML='<div class="alert alert-success">Thanks! Your recipe has been submitted (static demo).</div>';
+        form.reset();
+    });
+
+    // Subscribe validation
+    const subForm = document.getElementById('subscribeForm');
+    const subMsg = document.getElementById('subscribeMsg');
+    subForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        const email = document.getElementById('subscribeEmail').value.trim();
+        const re = /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@(([^<>()[\]\\.,;:\s@\"]+\.)+[^<>()[\]\\.,;:\s@\"]{2,})$/i;
+        if(!re.test(email)){
+            subMsg.textContent='Please enter a valid email.'; subMsg.style.color='rgba(255,255,255,.85)'; return;
+        }
+        subMsg.textContent='Thanks for subscribing! (static demo)'; subMsg.style.color='rgba(255,255,255,.85)';
+        subForm.reset();
+    });
+</script>
+</body>
+</html>
